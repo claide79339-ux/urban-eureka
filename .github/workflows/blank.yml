@@ -825,7 +825,7 @@ jobs:
                                   FFmpeg.getInstance().init(getApplicationContext());
                                   ytdlReady = true;
                               }
-                              YoutubeDL.getInstance().updateYoutubeDL(getApplicationContext(), UpdateChannel.STABLE);
+                              YoutubeDL.getInstance().updateYoutubeDL(getApplicationContext(), UpdateChannel._STABLE);
                               uiHandler.post(() -> statusTv.setText("Engine updated! Ready for Chrome/TikTok/Insta."));
                           } catch (Exception e) {
                               uiHandler.post(() -> statusTv.setText("Update failed: " + e.getMessage()));
@@ -933,12 +933,13 @@ jobs:
                           req.addOption("--no-mtime");
                           req.addOption("-o", outDir.getAbsolutePath() + "/%(title).80s.%(ext)s");
 
-                          YoutubeDL.getInstance().execute(req, (progress, eta) -> {
+                          YoutubeDL.getInstance().execute(req, null, (progress, eta, line) -> {
                               int p = Math.max(0, Math.min(100, Math.round(progress)));
                               uiHandler.post(() -> {
                                   pb.setProgress(p);
                                   statusTv.setText("Downloading: " + p + "%  •  ETA: " + eta + "s");
                               });
+                              return kotlin.Unit.INSTANCE;
                           });
 
                           File[] files = outDir.listFiles();
