@@ -1507,8 +1507,8 @@ jobs:
                       .show();
               }
 
-              private void attachMxGestures(View target) {
-                  target.setOnTouchListener((v, ev) -> {
+              private void attachMxGestures(View touchView) {
+                  touchView.setOnTouchListener((v, ev) -> {
                       if (playerLocked || audioManager == null) return false;
                       float w = Math.max(1, v.getWidth());
                       float h = Math.max(1, v.getHeight());
